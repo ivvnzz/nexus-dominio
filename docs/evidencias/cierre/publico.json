@@ -1,0 +1,65 @@
+{
+  "base": "https://52-1-100-14.sslip.io",
+  "requests": [
+    {
+      "utc": "2026-12-13T19:34:29.008612+00:00",
+      "method": "POST",
+      "path": "/api/predict",
+      "auth": "absent",
+      "status": 401,
+      "retry_after": null,
+      "ms": 430.31,
+      "sha256": "8dff08430ffc19f0a7304315107cf1a675f26dac318e866149ceda504de014e0"
+    },
+    {
+      "utc": "2026-12-13T19:34:29.438993+00:00",
+      "method": "GET",
+      "path": "/api/campanas/0",
+      "auth": "invalid",
+      "status": 401,
+      "retry_after": null,
+      "ms": 428.65,
+      "sha256": "8dff08430ffc19f0a7304315107cf1a675f26dac318e866149ceda504de014e0"
+    },
+    {
+      "utc": "2026-12-13T19:34:29.867703+00:00",
+      "method": "POST",
+      "path": "/api/campanas/EFT-CONTROL-SIN-USUARIO",
+      "auth": "absent",
+      "status": 401,
+      "retry_after": null,
+      "ms": 481.5,
+      "sha256": "8dff08430ffc19f0a7304315107cf1a675f26dac318e866149ceda504de014e0"
+    },
+    {
+      "utc": "2026-12-13T19:34:30.999471+00:00",
+      "method": "POST",
+      "path": "/api/campanas/EFT-CONTROL-SIN-USUARIO",
+      "auth": "absent",
+      "status": 401,
+      "retry_after": null,
+      "ms": 412.59,
+      "sha256": "8dff08430ffc19f0a7304315107cf1a675f26dac318e866149ceda504de014e0"
+    },
+    {
+      "utc": "2026-12-13T19:34:32.063124+00:00",
+      "method": "POST",
+      "path": "/api/campanas/EFT-CONTROL-SIN-USUARIO",
+      "auth": "absent",
+      "status": 401,
+      "retry_after": null,
+      "ms": 436.7,
+      "sha256": "8dff08430ffc19f0a7304315107cf1a675f26dac318e866149ceda504de014e0"
+    },
+    {
+      "utc": "2026-12-13T19:34:33.150450+00:00",
+      "method": "POST",
+      "path": "/api/campanas/EFT-CONTROL-SIN-USUARIO",
+      "auth": "absent",
+      "status": 429,
+      "retry_after": "60",
+      "ms": 404.91,
+      "sha256": "004deeff122bbab5576e2e4f49ace4e3ed1f563aa72c90fe8b1a2172b7f76f7e"
+    }
+  ]
+}

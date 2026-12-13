@@ -1,0 +1,53 @@
+{
+  "utc": "2026-12-13T19:36:57.288213+00:00",
+  "postgres": "16.16",
+  "T08": {
+    "http": 200,
+    "id": 1,
+    "origen": "modelo",
+    "version": "Boosting-corte-2026-08-01",
+    "k": 4
+  },
+  "T09": {
+    "http": 422
+  },
+  "T13": {
+    "http": 200,
+    "id": 1,
+    "entrada_resultado_version_sql": true
+  },
+  "T14": {
+    "comprados_distintos": 3,
+    "coincidencias": 0
+  },
+  "T16": {
+    "con_stock_y_activos": 4
+  },
+  "T18": {
+    "id": 1,
+    "post": 202,
+    "get_inicial": 200,
+    "estado_inicial": "pendiente",
+    "get_final": 200,
+    "estado_final": "degradado",
+    "cola": "en memoria"
+  },
+  "T19": {
+    "nvidia_simulado": 429,
+    "intentos": 3,
+    "respaldo": true,
+    "prediccion_posterior": 200,
+    "origen": "modelo",
+    "id": 2
+  },
+  "T11": {
+    "post": [
+      202,
+      202,
+      202,
+      429
+    ],
+    "retry_after": 60,
+    "cuota": "Dominio PostgreSQL"
+  }
+}

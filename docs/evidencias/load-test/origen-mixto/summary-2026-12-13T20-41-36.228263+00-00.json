@@ -1,0 +1,43 @@
+{
+  "perfil": "origen-mixto",
+  "end_utc": "2026-12-13T20:44:40.229826+00:00",
+  "start_utc": "2026-12-13T20:41:36.228263+00:00",
+  "base_url": "https://52-1-100-14.sslip.io",
+  "planned_duration_s": 184,
+  "elapsed_s": 184.0,
+  "overall": {
+    "requests": 161,
+    "ok": 161,
+    "errors": 0,
+    "429": 0,
+    "fallback": 16,
+    "transport_errors": 0,
+    "p50_ms": 20.92,
+    "p95_ms": 3366.17,
+    "p99_ms": 4071.03
+  },
+  "endpoints": {
+    "/api/metricas": {
+      "requests": 92,
+      "ok": 92,
+      "errors": 0,
+      "429": 0,
+      "fallback": 0,
+      "transport_errors": 0,
+      "p50_ms": 11.89,
+      "p95_ms": 75.9,
+      "p99_ms": 208.92
+    },
+    "/api/predict": {
+      "requests": 69,
+      "ok": 69,
+      "errors": 0,
+      "429": 0,
+      "fallback": 16,
+      "transport_errors": 0,
+      "p50_ms": 142.96,
+      "p95_ms": 4036.6,
+      "p99_ms": 4269.03
+    }
+  }
+}

@@ -1,0 +1,239 @@
+{
+  "utc": "2026-12-13T19:37:31.744906+00:00",
+  "repos": [
+    {
+      "repo": "ivvnzz/nexus-dominio",
+      "main": "4839d539391cbc1a710b6503b80600b093810197",
+      "tag_eft": "e3493a0b67612b7b79c72dd750e719b9af5418e2",
+      "arbol_eft": "4266bc7e45235d5d597c171841f652a7eb83778c",
+      "prs": [
+        {
+          "n": 43,
+          "autor": "Gaborilincio",
+          "base": "main",
+          "merge": "4839d539391cbc1a710b6503b80600b093810197",
+          "fecha": "2026-12-13T18:15:37Z",
+          "url": "https://github.com/ivvnzz/nexus-dominio/pull/43"
+        },
+        {
+          "n": 42,
+          "autor": "Gaborilincio",
+          "base": "main",
+          "merge": "e3493a0b67612b7b79c72dd750e719b9af5418e2",
+          "fecha": "2026-12-13T17:20:14Z",
+          "url": "https://github.com/ivvnzz/nexus-dominio/pull/42"
+        },
+        {
+          "n": 41,
+          "autor": "Gaborilincio",
+          "base": "main",
+          "merge": "757c63069a5747b8e8d66a4c8e5983081c5e6dc9",
+          "fecha": "2026-12-13T03:53:08Z",
+          "url": "https://github.com/ivvnzz/nexus-dominio/pull/41"
+        }
+      ],
+      "commits": [
+        {
+          "sha": "4839d539391cbc1a710b6503b80600b093810197",
+          "autor": "Gaborilincio",
+          "fecha": "2026-12-13T18:15:37Z",
+          "merge": false
+        },
+        {
+          "sha": "e3493a0b67612b7b79c72dd750e719b9af5418e2",
+          "autor": "Gaborilincio",
+          "fecha": "2026-12-13T17:20:13Z",
+          "merge": false
+        },
+        {
+          "sha": "757c63069a5747b8e8d66a4c8e5983081c5e6dc9",
+          "autor": "Gaborilincio",
+          "fecha": "2026-12-13T03:53:08Z",
+          "merge": false
+        }
+      ],
+      "ramas_remotas": 22,
+      "commits_disponibles": 71,
+      "pem_historial": 0,
+      "pem_arbol": 0,
+      "gitleaks_git": 0,
+      "avisos_git": 0,
+      "gitleaks_dir": 0,
+      "avisos_dir": 0
+    },
+    {
+      "repo": "ivvnzz/Api-GateWay-",
+      "main": "f3ab1ca608993a9159e866689f15fd8a3bd31487",
+      "tag_eft": "f3ab1ca608993a9159e866689f15fd8a3bd31487",
+      "arbol_eft": "ba3e18627098375caf82d0e0794d786ae3fd3500",
+      "prs": [
+        {
+          "n": 18,
+          "autor": "Gaborilincio",
+          "base": "main",
+          "merge": "f3ab1ca608993a9159e866689f15fd8a3bd31487",
+          "fecha": "2026-12-13T03:53:13Z",
+          "url": "https://github.com/ivvnzz/Api-GateWay-/pull/18"
+        }
+      ],
+      "commits": [
+        {
+          "sha": "f3ab1ca608993a9159e866689f15fd8a3bd31487",
+          "autor": "Gaborilincio",
+          "fecha": "2026-12-13T03:53:12Z",
+          "merge": false
+        }
+      ],
+      "ramas_remotas": 11,
+      "commits_disponibles": 34,
+      "pem_historial": 0,
+      "pem_arbol": 0,
+      "gitleaks_git": 0,
+      "avisos_git": 0,
+      "gitleaks_dir": 0,
+      "avisos_dir": 0
+    },
+    {
+      "repo": "Gaborilincio/modelo-nexus",
+      "main": "bed4706741450c7c7eb000fcf65fabba5bf8706d",
+      "tag_eft": "bed4706741450c7c7eb000fcf65fabba5bf8706d",
+      "arbol_eft": "5184a86bd4ed860dda181d65fb1807a8d9a65385",
+      "prs": [
+        {
+          "n": 18,
+          "autor": "Gaborilincio",
+          "base": "main",
+          "merge": "bed4706741450c7c7eb000fcf65fabba5bf8706d",
+          "fecha": "2026-12-13T03:57:56Z",
+          "url": "https://github.com/Gaborilincio/modelo-nexus/pull/18"
+        },
+        {
+          "n": 17,
+          "autor": "Gaborilincio",
+          "base": "main",
+          "merge": "27add9a6f9f207e850364dece2389bacea07f3f8",
+          "fecha": "2026-12-13T03:53:21Z",
+          "url": "https://github.com/Gaborilincio/modelo-nexus/pull/17"
+        }
+      ],
+      "commits": [
+        {
+          "sha": "bed4706741450c7c7eb000fcf65fabba5bf8706d",
+          "autor": "Gaborilincio",
+          "fecha": "2026-12-13T03:57:55Z",
+          "merge": false
+        },
+        {
+          "sha": "27add9a6f9f207e850364dece2389bacea07f3f8",
+          "autor": "Gaborilincio",
+          "fecha": "2026-12-13T03:53:20Z",
+          "merge": false
+        }
+      ],
+      "ramas_remotas": 4,
+      "commits_disponibles": 39,
+      "pem_historial": 0,
+      "pem_arbol": 0,
+      "gitleaks_git": 0,
+      "avisos_git": 0,
+      "gitleaks_dir": 0,
+      "avisos_dir": 0
+    },
+    {
+      "repo": "JaimeBarrales/frontnexusJ",
+      "main": "b7d9b36fa7988daae2c9f4aa59e281f1f509b294",
+      "tag_eft": "b7d9b36fa7988daae2c9f4aa59e281f1f509b294",
+      "arbol_eft": "5b24b23c67259e775b6b2589a9ce1794d48733fc",
+      "prs": [
+        {
+          "n": 16,
+          "autor": "Gaborilincio",
+          "base": "main",
+          "merge": "b7d9b36fa7988daae2c9f4aa59e281f1f509b294",
+          "fecha": "2026-12-13T03:53:17Z",
+          "url": "https://github.com/JaimeBarrales/frontnexusJ/pull/16"
+        }
+      ],
+      "commits": [
+        {
+          "sha": "b7d9b36fa7988daae2c9f4aa59e281f1f509b294",
+          "autor": "Gaborilincio",
+          "fecha": "2026-12-13T03:53:16Z",
+          "merge": false
+        }
+      ],
+      "ramas_remotas": 11,
+      "commits_disponibles": 29,
+      "pem_historial": 0,
+      "pem_arbol": 0,
+      "gitleaks_git": 0,
+      "avisos_git": 0,
+      "gitleaks_dir": 0,
+      "avisos_dir": 0
+    }
+  ],
+  "runners": [
+    {
+      "name": "nexus-eft",
+      "status": "online",
+      "busy": false
+    }
+  ],
+  "production_rules": [],
+  "runs": [
+    {
+      "html_url": "https://github.com/ivvnzz/nexus-dominio/actions/runs/49141286361",
+      "name": "ci",
+      "event": "push",
+      "head_sha": "e3493a0b67612b7b79c72dd750e719b9af5418e2",
+      "run_started_at": "2026-12-13T17:34:31Z",
+      "updated_at": "2026-12-13T17:35:33Z",
+      "conclusion": "success"
+    },
+    {
+      "html_url": "https://github.com/ivvnzz/Api-GateWay-/actions/runs/49063843416",
+      "name": "API Gateway - CI y GHCR",
+      "event": "push",
+      "head_sha": "f3ab1ca608993a9159e866689f15fd8a3bd31487",
+      "run_started_at": "2026-12-13T03:53:50Z",
+      "updated_at": "2026-12-13T03:56:25Z",
+      "conclusion": "success"
+    },
+    {
+      "html_url": "https://github.com/Gaborilincio/modelo-nexus/actions/runs/49064181505",
+      "name": "CI/CD",
+      "event": "push",
+      "head_sha": "bed4706741450c7c7eb000fcf65fabba5bf8706d",
+      "run_started_at": "2026-12-13T03:57:58Z",
+      "updated_at": "2026-12-13T04:01:40Z",
+      "conclusion": "success"
+    },
+    {
+      "html_url": "https://github.com/Gaborilincio/modelo-nexus/actions/runs/49064409469",
+      "name": "CI/CD",
+      "event": "push",
+      "head_sha": "bed4706741450c7c7eb000fcf65fabba5bf8706d",
+      "run_started_at": "2026-12-13T04:00:40Z",
+      "updated_at": "2026-12-13T04:01:05Z",
+      "conclusion": "success"
+    },
+    {
+      "html_url": "https://github.com/JaimeBarrales/frontnexusJ/actions/runs/49063847809",
+      "name": "ci",
+      "event": "push",
+      "head_sha": "b7d9b36fa7988daae2c9f4aa59e281f1f509b294",
+      "run_started_at": "2026-12-13T03:53:53Z",
+      "updated_at": "2026-12-13T03:56:56Z",
+      "conclusion": "success"
+    },
+    {
+      "html_url": "https://github.com/ivvnzz/nexus-dominio/actions/runs/49141286372",
+      "name": "Deploy EFT en EC2",
+      "event": "push",
+      "head_sha": "e3493a0b67612b7b79c72dd750e719b9af5418e2",
+      "run_started_at": "2026-12-13T17:34:31Z",
+      "updated_at": "2026-12-13T17:52:35Z",
+      "conclusion": "success"
+    }
+  ]
+}

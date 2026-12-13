@@ -1,0 +1,52 @@
+{
+  "C4": {
+    "sha256": "fcd6761789ffec6b178d6bfafc1b298d8f2e5722e2808986bf877a841d2cf53d",
+    "paginas": [
+      {
+        "nombre": "Nivel 1 - Contexto",
+        "vertices": 19,
+        "aristas": 7
+      },
+      {
+        "nombre": "Nivel 2 - Contenedores",
+        "vertices": 32,
+        "aristas": 18
+      },
+      {
+        "nombre": "Nivel 3 - Componentes IA",
+        "vertices": 20,
+        "aristas": 8
+      },
+      {
+        "nombre": "Nivel 4 - Código",
+        "vertices": 9,
+        "aristas": 3
+      },
+      {
+        "nombre": "Despliegue y dimensionamiento",
+        "vertices": 24,
+        "aristas": 9
+      }
+    ]
+  },
+  "BPMN": {
+    "sha256": "fa13bfb5296abeefdfaaac7f0afe44001d60459b8e0249efbedc47b7667fa511",
+    "paginas": [
+      {
+        "nombre": "BPMN AS-IS",
+        "vertices": 33,
+        "aristas": 15
+      },
+      {
+        "nombre": "BPMN TO-BE 1 - Vitrina",
+        "vertices": 44,
+        "aristas": 25
+      },
+      {
+        "nombre": "BPMN TO-BE 2 - Campaña",
+        "vertices": 34,
+        "aristas": 19
+      }
+    ]
+  }
+}
