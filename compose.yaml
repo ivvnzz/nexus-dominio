@@ -154,6 +154,7 @@ services:
       - caddy_datos:/data
     depends_on:
       - gateway
+    mem_limit: 64m
 
 volumes:
   datos-db:

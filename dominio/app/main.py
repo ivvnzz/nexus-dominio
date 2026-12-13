@@ -154,6 +154,12 @@ def dashboard():
     return bd.resumen_dashboard()
 
 
+@app.get("/metricas")
+def metricas():
+    """Alias con el nombre exigido por la entrega EFT."""
+    return bd.resumen_dashboard()
+
+
 @app.get("/usuarios")
 def usuarios(limite: int = Query(6, ge=1, le=50)):
     return bd.usuarios_de_ejemplo(limite)
