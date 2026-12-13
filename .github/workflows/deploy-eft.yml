@@ -1,0 +1,112 @@
+name: Deploy EFT en EC2
+
+on:
+  push:
+    tags: [eft]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nexus-eft-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Desplegar EFT en la EC2
+    if: github.ref == 'refs/tags/eft'
+    runs-on: [self-hosted, linux, x64, nexus-eft]
+    environment: production
+    timeout-minutes: 20
+
+    steps:
+      - name: Verificar herramientas y directorio
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -d /home/ubuntu/nexus-dominio
+          docker version
+          docker compose version
+
+      - name: Descargar imágenes EFT
+        shell: bash
+        run: |
+          set -euo pipefail
+          for image in \
+            ghcr.io/ivvnzz/nexus-gateway:eft \
+            ghcr.io/jaimebarrales/nexus-front:eft \
+            ghcr.io/ivvnzz/nexus-dominio:eft \
+            ghcr.io/gaborilincio/modelo-nexus:eft; do
+            docker pull "$image"
+          done
+
+      - name: Preparar override fijado por digest
+        shell: bash
+        run: |
+          set -euo pipefail
+          digest() { docker image inspect "$1" --format '{{index .RepoDigests 0}}'; }
+          gateway="$(digest ghcr.io/ivvnzz/nexus-gateway:eft)"
+          front="$(digest ghcr.io/jaimebarrales/nexus-front:eft)"
+          dominio="$(digest ghcr.io/ivvnzz/nexus-dominio:eft)"
+          ia="$(digest ghcr.io/gaborilincio/modelo-nexus:eft)"
+          cat > /tmp/compose.eft-ci.yaml <<EOF
+          services:
+            gateway:
+              image: $gateway
+            front:
+              image: $front
+            dominio:
+              image: $dominio
+            worker:
+              image: $dominio
+            ia:
+              image: $ia
+            caddy:
+              mem_limit: 64m
+          EOF
+          sed -i 's/^          //' /tmp/compose.eft-ci.yaml
+          grep -q 'sha256:' /tmp/compose.eft-ci.yaml
+
+      - name: Guardar override anterior
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd /home/ubuntu/nexus-dominio
+          if test -f compose.eft-ghcr.yaml; then
+            cp compose.eft-ghcr.yaml compose.eft-ghcr.previous.yaml
+          fi
+          cp /tmp/compose.eft-ci.yaml compose.eft-ghcr.yaml
+
+      - name: Actualizar servicios sin tocar datos
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd /home/ubuntu/nexus-dominio
+          docker compose -p equipo2 -f compose.yaml -f compose.eft-ghcr.yaml config --quiet
+          docker compose -p equipo2 -f compose.yaml -f compose.eft-ghcr.yaml up -d --no-deps gateway front dominio worker ia caddy
+
+      - name: Smoke test del despliegue
+        shell: bash
+        run: |
+          set -euo pipefail
+          for intento in $(seq 1 30); do
+            if curl --fail --silent --show-error --max-time 10 https://52-1-100-14.sslip.io/api/health >/dev/null \
+              && curl --fail --silent --show-error --max-time 10 https://52-1-100-14.sslip.io/api/metricas >/dev/null \
+              && curl --fail --silent --show-error --max-time 10 https://52-1-100-14.sslip.io/api/ia/health >/dev/null; then
+              exit 0
+            fi
+            sleep 5
+          done
+          docker compose -p equipo2 -f /home/ubuntu/nexus-dominio/compose.yaml -f /home/ubuntu/nexus-dominio/compose.eft-ghcr.yaml ps -a
+          exit 1
+
+      - name: Rollback automático si falla el deploy
+        if: ${{ failure() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd /home/ubuntu/nexus-dominio
+          if test -f compose.eft-ghcr.previous.yaml; then
+            cp compose.eft-ghcr.previous.yaml compose.eft-ghcr.yaml
+            docker compose -p equipo2 -f compose.yaml -f compose.eft-ghcr.yaml up -d --no-deps gateway front dominio worker ia caddy
+          fi
