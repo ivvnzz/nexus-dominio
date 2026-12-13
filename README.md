@@ -11,11 +11,11 @@ Microservicio de dominio, base de datos y carga inicial del sistema de recomenda
 ## Levantar el sistema (computador de la defensa)
 
 ```bash
-docker compose -p equipoNN pull
-docker compose -p equipoNN up -d
+docker compose -p equipo2 pull
+docker compose -p equipo2 up -d
 ```
 
-Luego `http://localhost:8080`. Al terminar: `docker compose -p equipoNN down -v`.
+Luego `http://localhost:8080`. Al terminar: `docker compose -p equipo2 down -v`.
 
 ## API del dominio
 
@@ -25,6 +25,7 @@ El gateway quita el prefijo: `POST /api/dominio/predicciones` llega como `POST /
 |---|---|---|
 | GET | `/health` | `{"status":"ok","service":"dominio","replica":"<hostname>","bd":"ok"}`; 503 si la base no responde |
 | GET | `/salud` | Estado agregado `{"status","service","bd","ia"}`; 503 si la base o la IA no responden |
+| GET | `/dashboard` o `/metricas` | Métricas agregadas sin usuarios ni recomendaciones |
 | GET | `/docs` | Documentación interactiva (OpenAPI en `/openapi.json`) |
 | GET | `/usuarios?limite=6` | Clientes con consentimiento y compras: `[{"usuario_id","region"}]` |
 | GET | `/usuarios/{id}/compras?limite=8` | Compras del cliente, de la más reciente a la más antigua |

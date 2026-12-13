@@ -173,3 +173,35 @@ Compose con :ep3 + despliegue EC2 + prueba HTTPS
 ## Fuera del plan
 
 Worker LLM, autenticación, rate limiting y demás brechas funcionales EP3; comienzan después de estabilizar las imágenes `:ep3`.
+
+---
+
+# Plan de implementación: `eft-sin-cloudfront`
+
+## Alcance
+
+Cerrar los requisitos EFT verificables sin CloudFront, que está bloqueado por
+permisos del `LabRole`. Se conservan las tareas antiguas de este archivo.
+
+## Tareas
+
+1. **Contrato de métricas** — agregar prueba roja y alias `/metricas` en dominio.
+2. **Ruta pública y front** — enrutar `/api/metricas`, actualizar el cliente del
+   dashboard y ejecutar sus pruebas.
+3. **Operación y documentación** — limitar Caddy, copiar fuentes `.drawio` y
+   corregir referencias comprobables sin tocar secretos ni volúmenes.
+4. **Entrega** — permitir `eft` en workflows; no inventar deploy SSH ni crear
+   tags remotos hasta verificar suites y diffs.
+
+## Checkpoint final
+
+- Suites de dominio, gateway, front e IA pasan.
+- Smoke remoto confirma `/api/metricas` y el dashboard.
+- Los cambios quedan en commits separados y el tag `eft` solo apunta a código
+  probado.
+
+## Fuera de alcance
+
+- Crear o configurar CloudFront.
+- Modificar los cambios locales pendientes de `modelo-nexus`.
+- Crear credenciales o publicar secretos.

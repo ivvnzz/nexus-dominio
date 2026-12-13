@@ -1,5 +1,20 @@
 # Tareas: `predict-api`
 
+---
+
+# Tareas: `eft-sin-cloudfront`
+
+- [x] Implementar `/metricas` en dominio y `/api/metricas` en gateway.
+- [x] Cambiar el dashboard del front a `/api/metricas`.
+- [x] Agregar prueba de dominio, smoke test de gateway y prueba del front.
+- [x] Agregar `mem_limit: 64m` a Caddy.
+- [x] Copiar fuentes C4/BPMN y registrar las limitaciones verificadas.
+- [x] Permitir el tag `eft` en los cuatro workflows.
+- [x] Desplegar temporalmente las imágenes locales en `equipo2` sin tocar
+  PostgreSQL, RabbitMQ, SageMaker ni volúmenes.
+- [ ] Promover los cuatro PR a `main` y crear/pushar `eft`.
+- [ ] Crear CloudFront cuando el curso habilite el permiso.
+
 ## Tarea 1: Confirmar versión activa de SageMaker
 
 **Descripción:** Consultar el endpoint y su configuración en `us-east-1` para obtener el nombre inmutable del modelo que debe registrar cada predicción.

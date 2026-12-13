@@ -175,3 +175,12 @@ def test_dashboard_expone_metricas_agregadas(cliente, monkeypatch):
 
     assert respuesta.status_code == 200
     assert respuesta.json()["porcentaje_fallback"] == 30.0
+
+
+def test_metricas_es_alias_publico_del_dashboard(cliente, monkeypatch):
+    monkeypatch.setattr(bd, "resumen_dashboard", lambda: {"predicciones_total": 10})
+
+    respuesta = cliente.get("/metricas")
+
+    assert respuesta.status_code == 200
+    assert respuesta.json() == {"predicciones_total": 10}
