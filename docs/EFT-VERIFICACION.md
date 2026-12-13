@@ -11,6 +11,9 @@
   `GET /api/dashboard` por compatibilidad.
 - El front consulta `/api/metricas` para la vista de métricas.
 - Caddy tiene límite de memoria de `64m`.
+- La verificación live usa temporalmente `/home/ubuntu/nexus-dominio/compose.eft-local.yaml`
+  con imágenes locales; el `compose.yaml` versionado conserva los digests de GHCR
+  hasta que los PR y el tag `eft` sean promovidos.
 
 ## CloudFront
 
