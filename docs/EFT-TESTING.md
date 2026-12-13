@@ -11,17 +11,17 @@ Estados: CI aprobado = prueba automatizada con fixtures en el runner; evidencia 
 | T05 | Health general | GET https://52-1-100-14.sslip.io/api/health | 2xx, status ok | JSON status ok; bd/ia/sagemaker/rabbitmq/worker ok; smoke exitoso. Código exacto no visible | Evidencia live | E01 / DEP |
 | T06 | Health IA | GET https://52-1-100-14.sslip.io/api/ia/health | 2xx, estado ok | JSON estado ok; origen sagemaker:nexus-reco; código exacto no visible | Evidencia live | E03 / DEP |
 | T07 | Métricas | GET https://52-1-100-14.sslip.io/api/metricas | 2xx + agregados | 488/370/118; 24,18 %; 14/11/3. Código exacto no visible | Evidencia live | E02 / DEP |
-| T08 | Predicción válida | POST /predict con clave efímera y k=4 en loopback | HTTP 200, versión, lista | 200, ID 1, cuatro SKU, Boosting-corte-2026-08-01, origen modelo | CI y local | D, L |
-| T09 | Entrada inválida | POST /predict {} con clave efímera | HTTP 422 | 422 en local. Falta repetir con credencial del origen | CI y local | D, L |
+| T08 | Predicción válida | POST /api/predict autenticado en AWS, k=4 | HTTP 200, ID, versión y cuatro recomendaciones | 200 en 4.395,69 ms con respaldo-dominio al superar la espera de IA. En local respondió el modelo. La carga AWS aportó 53 respuestas de modelo | AWS, CI y local | A08, D, L |
+| T09 | Entrada inválida | POST /api/predict autenticado con {} | HTTP 422 | 422 en AWS y en local | AWS, CI y local | A09, D, L |
 | T10 | Clave ausente e inválida | POST /api/predict sin clave y GET /api/campanas/0 con valor inválido | HTTP 401 | 401 en ambos controles del origen | CI y origen | D, P |
 | T11 | Rate limiting | Cuatro POST al control de campañas sin clave en origen y cuota local con clave | HTTP 429, Retry-After 60 | Origen 401, 401, 401, 429. Local 202, 202, 202, 429. Ambos devuelven Retry-After 60 | CI, origen y local | D, P, L |
-| T12 | Fallback SageMaker | CI IA POST /predict con fallo remoto simulado | origen fallback y motivo | origen fallback; puntajes nulos. Dominio con IA caída también pasa. Live forzado no realizado | CI aprobado | I: test_fallo_remoto_llega_al_plan_b; D |
-| T13 | Persistencia | POST /predict, GET /predicciones/1 y SELECT en PostgreSQL local | HTTP 200 y registro consistente | 200 en POST y GET. ID 1, entrada, recomendaciones y versión idénticas en BD | CI y local | D, L |
-| T14 | Excluir compras previas | POST /predict local con k=4 y consulta SQL del historial completo | Sin SKU previamente comprados | 0 de 4 SKU coinciden con las 3 compras distintas. CI de IA también cubre k=8 | CI y local | I, L |
+| T12 | Fallback SageMaker | CI con error remoto simulado y observación T08 | Origen de respaldo y motivo | CI verificó fallo remoto simulado. En AWS el Dominio agotó la espera a IA. No se atribuye el evento a una caída de SageMaker | CI y observación AWS | I, D, A08 |
+| T13 | Persistencia | GET por ID y SQL en AWS. Contraste íntegro en local | HTTP 200 y predicción persistida | En AWS, GET 200, fila e ID correctos y campos presentes. La igualdad completa de entrada, resultado y versión se comprobó solo en local | AWS parcial, CI y local | A13, D, L |
+| T14 | Excluir compras previas | Historial de compras frente a cuatro productos | Sin SKU ya comprado | AWS sin coincidencias en 4 productos de respaldo. Local sin coincidencias en 4 del modelo | AWS, CI y local | A14, I, L |
 | T15 | Consentimiento | CI POST /predicciones usuario excluido | fallback sin invocar IA | fallback con motivo historial; llamadas IA = 0 | CI aprobado | D: test_exclusion_de_perfilamiento_no_llama_a_la_ia |
-| T16 | Stock | Fixture CI sin stock y validación SQL local | Excluir SKU sin stock | CI excluyó el SKU y renumeró puestos. Los 4 productos locales estaban activos y con stock | CI y local | D, L |
+| T16 | Stock | Disponibilidad SQL y caso de CI sin stock | Productos activos con stock | 4/4 disponibles en AWS con respaldo y 4/4 en local con modelo. CI excluyó el SKU agotado | AWS, CI y local | A16, D, L |
 | T17 | LLM sin PII | CI contexto de Worker con HTTP simulado | Solo datos comerciales | Payload categoría y marca; valores sensibles de prueba ausentes | CI aprobado | D: test_contexto_llm_solo_contiene_datos_comerciales |
-| T18 | Estado de campañas | POST /campanas/{usuario} y GET /campanas/1 antes y después del Worker local | 202, estado inicial y final consultables | 202 y dos GET 200. ID 1 pasó de pendiente a degradado. Cola simulada. E02 solo acredita totales en AWS | Local y E02 | L, E02 |
+| T18 | Estado de campañas | AWS GET de campaña existente. En local, POST y dos GET | Estado consultable | AWS 200, estado listo, texto presente, un intento. Sin nueva campaña en AWS. Local 202, dos GET 200 y transición a degradado con cola simulada | AWS lectura y local | A18, L, E02 |
 | T19 | LLM falla y recomendación sigue | Worker local, HTTP 429 simulado de NVIDIA y POST /predict posterior | 3 intentos; degradación y continuidad en una sola prueba | Tres intentos, texto de respaldo persistido y siguiente predicción 200 de modelo con cuatro productos | Local integrado | D, L |
 | T20 | CloudFront | No ejecutado | Pruebas desde distribución | Bloqueado por permisos LabRole | Pendiente | Declaración de infraestructura |
 
@@ -38,6 +38,9 @@ Estados: CI aprobado = prueba automatizada con fixtures en el runner; evidencia 
 - L indica [pruebas locales](evidencias/cierre/pruebas-locales.json). Se usaron Dominio y Worker reales, PostgreSQL 16.16 y el recomendador del artefacto de CI con puntuación local. En T18 y T19 se sustituyeron el transporte de cola por una lista en memoria y el proveedor NVIDIA por HTTP 429. La prueba de continuidad fue secuencial. No se indujeron caídas.
 - Los seis originales E01–E06 están en el paquete de auditoría del equipo. El repositorio incluye su manifiesto.
 
+
+- A08, A09, A13, A14, A16 y A18 identifican los JSON del equipo en la carpeta testing del ZIP de AWS. El [registro de auditoría](EFT-EVIDENCIAS.md) documenta una discrepancia de identificación. Se conservan los originales en el paquete del equipo.
+
 ## Criterio de cierre
 
-Los 96 casos contabilizados en los trabajos previos y los scripts Gateway se mantienen como antecedente de CI. Las comprobaciones de esta sesión amplían la evidencia y no se suman a esa cifra. T08, T09, T13, T14 y T18 siguen sin evidencia autenticada en AWS. T12 se conserva simulado. T19 verifica la continuidad local y T20 queda bloqueado. Véase [carga](EFT-LOAD-TEST.md).
+El inventario histórico de CI contiene 96 casos con recuento y los scripts Gateway. Las repeticiones del PR no incrementan esa cifra. Se obtuvo evidencia autenticada para los seis controles anteriores. T08 valida una respuesta útil con respaldo. T13 confirma la presencia de campos en AWS sin probar igualdad completa de su contenido. T18 corresponde a una campaña ya existente. T19 continúa siendo local con proveedor simulado y T20 sigue pendiente. La [prueba mixta](EFT-LOAD-TEST.md) superó 180 s y dejó las metas de latencia y respaldo sin cumplir.

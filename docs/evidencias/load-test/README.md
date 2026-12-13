@@ -1,7 +1,11 @@
-# Carga del 13 de diciembre de 2026
+# Registros de carga EFT del 13 de diciembre de 2026
 
-Las dos carpetas contienen registros de solicitudes y resúmenes reales. El perfil de lectura midió el origen HTTPS. El perfil mixto midió Dominio e IA en loopback. El único perfil con inferencias fue el local.
+El [informe de resultados](../../EFT-LOAD-TEST.md) distingue los tres perfiles de 184 s. Cada carpeta conserva el CSV de solicitudes y el JSON de resumen.
 
-Ejecutar `python verificar.py` desde esta carpeta para cotejar duración, recuentos, percentiles y persistencia sin emitir tráfico. Cada CSV usa `inicio_s` desde el inicio del reloj monotónico y `utc` al finalizar cada solicitud. `fallback` vacío significa que el indicador no aplica.
+- `origen-mixto` contiene las peticiones HTTPS autenticadas de predicción y las lecturas de métricas que el equipo lanzó desde EC2.
+- `origen-lectura` contiene la primera medición de métricas desde un cliente externo.
+- `local` corresponde a Dominio e IA en loopback e incluye la conciliación SQL del entorno aislado.
 
-El protocolo original `medir.py` requiere autenticación y se conserva sin ejecutar. `medir_perfiles.py` deriva de ese archivo. Exige elegir un perfil, rechaza redirecciones, mide 184 segundos y guarda resultados en el directorio de ejecución. La modalidad `origen-mixto` queda sin ejecutar y requiere una clave ya autorizada y un usuario de prueba consentido. La modalidad `local` utiliza exclusivamente 127.0.0.1 y credenciales de prueba efímeras. Véase [el informe](../../EFT-LOAD-TEST.md).
+Ejecutar `python verificar.py` sin optimizaciones desde esta carpeta para validar las huellas de la nueva serie y recalcular las estadísticas sin emitir tráfico. El campo `inicio_s` usa el tiempo monotónico desde el inicio y `utc` registra la finalización. Un campo `fallback` vacío significa que no aplica. La conciliación SQL de las 74 filas solo cubre el ensayo local.
+
+El protocolo inicial `medir.py` se conserva como antecedente. Las corridas usan el formato de `medir_perfiles.py`. Este último emite tráfico según el perfil seleccionado y requiere autorización y credencial para inferencia remota. No hace falta ejecutarlo para auditar los datos.

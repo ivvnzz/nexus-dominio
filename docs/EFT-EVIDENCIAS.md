@@ -24,7 +24,7 @@ Capturas originales recibidas el 13-12-2026; no se repitieron las pruebas. Salvo
 - Dominio y Worker: `sha256:d1841890cce38adee4a98f1f798616b890574086fb3d4112572d76389bafe1af`
 - IA: `sha256:b0b277df392b7e5acba265e30a61d00f0a34e99cef480ab9a0c068f5a9555510`
 
-Estos digests corresponden a las imágenes descargadas el 13-12; no son una inspección nueva de los contenedores. La imagen de carga no fue descargada por ese job.
+Los cuatro digests del despliegue coinciden con la observación de los contenedores enviada por el equipo. La imagen de carga no fue descargada por ese job.
 
 ## Comprobaciones del cierre
 
@@ -36,4 +36,16 @@ Se verificaron los seis SHA-256 sobre los originales del ZIP, sin repetir Fase 1
 | [Diagramas](evidencias/cierre/diagramas.json) | SHA-256, vértices y aristas por vista |
 | [Origen HTTPS](evidencias/cierre/publico.json) | Seis controles negativos. Se guarda el hash del cuerpo sin incluir su contenido |
 | [Entorno aislado](evidencias/cierre/pruebas-locales.json) | Validación, persistencia, stock, historial, campañas y continuidad del recomendador |
-| [Carga](evidencias/load-test/) | Dos ventanas de 184 segundos, CSV y JSON por perfil, conciliación SQL y verificador |
+| [Carga](evidencias/load-test/) | Tres ventanas de 184 s, CSV y JSON por perfil, conciliación SQL local y verificador |
+
+
+## Evidencias AWS incorporadas en RC2
+
+El equipo aportó un ZIP con 24 archivos y su manifiesto. Coinciden las 24 huellas. Se publican los [registros de rendimiento sin cuerpos ni identificadores de clientes](evidencias/load-test/origen-mixto/). El paquete del equipo conserva los controles funcionales y los registros de infraestructura originales.
+
+- **Carga mixta, 20:41:36 a 20:44:40 UTC.** El resumen y las 161 filas del CSV concuerdan. Las 69 predicciones incluyen 53 resultados del modelo y 16 de respaldo.
+- **Infraestructura, 20:45:41 UTC.** Nueve contenedores en ejecución. Siete informaron estado healthy. Worker y Caddy figuraban en ejecución sin valor de salud. El cargador había terminado con código cero. PostgreSQL aparecía saludable, RabbitMQ respondió al ping y el runner estaba activo. SageMaker informó InService. El sistema de archivos raíz marcó 19G, con 3,8G disponibles y 80 % de uso. El tipo de instancia quedó vacío en la consulta. El tamaño del volumen y la clase de EC2 se mantienen como antecedentes documentales. Este corte carece de serie de recursos antes y durante la carga.
+- **Control posterior, 20:46:27 UTC.** Los JSON de T08, T13, T14 y T16 coinciden en la misma predicción. El resumen narrativo cita un identificador diferente. Se adoptó la referencia de los cuatro JSON, que además comparten fecha en T08 y T13. El registro posterior a la carga precede a esta petición. No se sumó el control al CSV.
+- **Campaña.** T18 acredita el estado de una campaña previa con texto y un intento. No se generó una campaña nueva. Los controles no prueban envío de correos ni aprobación externa.
+
+La captura E06 sigue representando su instante original. La evidencia adicional es textual y estructurada. Ninguna de las dos acredita disponibilidad continua.
