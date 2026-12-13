@@ -1,0 +1,43 @@
+{
+  "perfil": "local",
+  "end_utc": "2026-12-13T19:40:08.848625+00:00",
+  "start_utc": "2026-12-13T19:37:04.846126+00:00",
+  "base_url": "http://127.0.0.1:18765",
+  "planned_duration_s": 184,
+  "elapsed_s": 184.0,
+  "overall": {
+    "requests": 166,
+    "ok": 166,
+    "errors": 0,
+    "429": 0,
+    "fallback": 0,
+    "transport_errors": 0,
+    "p50_ms": 26.06,
+    "p95_ms": 273.76,
+    "p99_ms": 319.74
+  },
+  "endpoints": {
+    "/metricas": {
+      "requests": 92,
+      "ok": 92,
+      "errors": 0,
+      "429": 0,
+      "fallback": 0,
+      "transport_errors": 0,
+      "p50_ms": 16.76,
+      "p95_ms": 27.02,
+      "p99_ms": 31.65
+    },
+    "/predict": {
+      "requests": 74,
+      "ok": 74,
+      "errors": 0,
+      "429": 0,
+      "fallback": 0,
+      "transport_errors": 0,
+      "p50_ms": 257.29,
+      "p95_ms": 279.85,
+      "p99_ms": 331.6
+    }
+  }
+}

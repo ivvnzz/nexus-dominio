@@ -1,0 +1,32 @@
+{
+  "perfil": "origen-lectura",
+  "end_utc": "2026-12-13T19:38:09.164540+00:00",
+  "start_utc": "2026-12-13T19:35:05.162634+00:00",
+  "base_url": "https://52-1-100-14.sslip.io",
+  "planned_duration_s": 184,
+  "elapsed_s": 184.0,
+  "overall": {
+    "requests": 92,
+    "ok": 92,
+    "errors": 0,
+    "429": 0,
+    "fallback": 0,
+    "transport_errors": 0,
+    "p50_ms": 440.84,
+    "p95_ms": 536.89,
+    "p99_ms": 610.22
+  },
+  "endpoints": {
+    "/api/metricas": {
+      "requests": 92,
+      "ok": 92,
+      "errors": 0,
+      "429": 0,
+      "fallback": 0,
+      "transport_errors": 0,
+      "p50_ms": 440.84,
+      "p95_ms": 536.89,
+      "p99_ms": 610.22
+    }
+  }
+}
